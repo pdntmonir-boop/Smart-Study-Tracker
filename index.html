@@ -514,7 +514,7 @@ function card(t, i, n) {
   const pill = 'text-xs font-semibold px-2.5 py-0.5 rounded-lg border';
   const meta = el('div', { class: 'flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400' },
     t.pages && el('span', { text: '📖 ' + t.pages }), el('span', { text: '🌱 ১ম পড়া: ' + fmt(t.createdDate) }),
-    el('span', { text: '🔄 শেষ রিভিশন: ' + fmt(t.lastRevisedDate) }),
+    el('span', { text: '🔄 শেষ রিভিশন: ' + (t.history.length ? fmt(t.lastRevisedDate) : '—') }),
     el('span', { class: 'text-amber-700 dark:text-amber-400 font-semibold', text: `🎯 ${t.nextDueDate && t.nextDueDate <= i.due ? 'নির্ধারিত' : 'স্বাভাবিক (২০ দিনে লাল)'}: ${fmt(i.due)}` }));
   const panel = !tab ? null :
     tab === 'notes' ? el('div', { class: 'p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed', text: t.notes || 'কোনো নোট লেখা হয়নি।' }) :
